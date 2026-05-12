@@ -28,3 +28,11 @@ variable "virginia_vpc_cidr" {
 variable "virginia_public_subnet" {
   type = string
 }
+variable "key_name_mumbai" {
+  description = "AWS EC2 Key Pair Name"
+  type        = string
+}
+variable "key_name_virginia" {
+  description = "AWS EC2 Key Pair Name"
+  type        = string
+}

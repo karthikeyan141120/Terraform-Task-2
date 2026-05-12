@@ -58,11 +58,12 @@ resource "aws_route_table_association" "mumbai_assoc" {
 resource "aws_security_group" "mumbai_sg" {
   provider = aws.mumbai
 
-  name   = "mumbai-ec2-sg"
-  vpc_id = aws_vpc.mumbai_vpc.id
+  name        = "mumbai-ec2-sg"
+  description = "Allow SSH and HTTP"
+  vpc_id      = aws_vpc.mumbai_vpc.id
 
   ingress {
-    description = "SSH"
+    description = "SSH Access"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
@@ -70,7 +71,7 @@ resource "aws_security_group" "mumbai_sg" {
   }
 
   ingress {
-    description = "HTTP"
+    description = "HTTP Access"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
@@ -78,6 +79,7 @@ resource "aws_security_group" "mumbai_sg" {
   }
 
   egress {
+    description = "Allow All Outbound Traffic"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -96,6 +98,7 @@ resource "aws_instance" "mumbai_ec2" {
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.mumbai_public_subnet.id
   vpc_security_group_ids = [aws_security_group.mumbai_sg.id]
+  key_name = var.key_name_mumbai
 
   tags = {
     Name = "${var.project_name}-mumbai-ec2"
@@ -163,11 +166,12 @@ resource "aws_route_table_association" "virginia_assoc" {
 resource "aws_security_group" "virginia_sg" {
   provider = aws.virginia
 
-  name   = "virginia-ec2-sg"
-  vpc_id = aws_vpc.virginia_vpc.id
+  name        = "virginia-ec2-sg"
+  description = "Allow SSH and HTTP"
+  vpc_id      = aws_vpc.virginia_vpc.id
 
   ingress {
-    description = "SSH"
+    description = "SSH Access"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
@@ -175,7 +179,7 @@ resource "aws_security_group" "virginia_sg" {
   }
 
   ingress {
-    description = "HTTP"
+    description = "HTTP Access"
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
@@ -183,6 +187,7 @@ resource "aws_security_group" "virginia_sg" {
   }
 
   egress {
+    description = "Allow All Outbound Traffic"
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
@@ -201,6 +206,7 @@ resource "aws_instance" "virginia_ec2" {
   instance_type          = var.instance_type
   subnet_id              = aws_subnet.virginia_public_subnet.id
   vpc_security_group_ids = [aws_security_group.virginia_sg.id]
+  key_name = var.key_name_virginia
 
   tags = {
     Name = "${var.project_name}-virginia-ec2"
